@@ -11,6 +11,7 @@ public class BranchSO : ScriptableObject
     //0: one next branch
     //1: buttons
     //2: least points
+    //3: most points
     public int aPoints;
     public int bPoints;
     public int cPoints;

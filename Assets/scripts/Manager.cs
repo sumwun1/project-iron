@@ -139,8 +139,22 @@ public class Manager : MonoBehaviour
 
 				ChooseBranch(branch.GetBranch(index));
 			}
+            else if(3 == branch.type)
+            {
+                int index = 0;
 
-			return;
+                for (int a = 1; a < 3; a++)
+                {
+                    if (points[a] > points[index])
+                    {
+                        index = a;
+                    }
+                }
+
+                ChooseBranch(branch.GetBranch(index));
+            }
+
+                return;
         }
 
         pageNumber++;

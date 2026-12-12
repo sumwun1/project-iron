@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a91bdc73f3769843911174d66677929, type: 3}
+  m_Name: branch19
+  m_EditorClassIdentifier: Assembly-CSharp::BranchSO
+  pages:
+  - {fileID: -1936502617658520074, guid: 505bd1c6288fdb549bda5602a2522dd7, type: 3}
+  - {fileID: -4885813597144115392, guid: f84247fa63cb83d4d9fecc39d972fb02, type: 3}
+  - {fileID: 705449863701913752, guid: eeacdbe3c1cb0ad4cafd8dd8a73b6349, type: 3}
+  - {fileID: -7952981729462136104, guid: b6a3951d5c840324b89b78ffd985e4d8, type: 3}
+  - {fileID: 1706865281934551599, guid: ef9e8454222875e4d8fe510a9dc417b2, type: 3}
+  - {fileID: -2331491436120574547, guid: 5c192e846b2d3d5419aab3d3e0a33d59, type: 3}
+  branches:
+  - {fileID: 11400000, guid: 5f3d78911f660fe4fa03c46f2cb294ad, type: 2}
+  - {fileID: 11400000, guid: 6fd4daa20f8f20c48a0e31ea68e25cd7, type: 2}
+  buttonSprite: {fileID: 0}
+  buttonText: 
+  type: 1
+  aPoints: 0
+  bPoints: 0
+  cPoints: 0
+  buttonType: 1
