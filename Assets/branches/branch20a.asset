@@ -12,12 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a91bdc73f3769843911174d66677929, type: 3}
   m_Name: branch20a
   m_EditorClassIdentifier: Assembly-CSharp::BranchSO
-  pages: []
-  branches: []
+  pages:
+  - {fileID: -4895200176989162527, guid: 39c36f2d1d9f1874dacfd8e832517132, type: 3}
+  branches:
+  - {fileID: 11400000, guid: 6fd4daa20f8f20c48a0e31ea68e25cd7, type: 2}
   buttonSprite: {fileID: 0}
   buttonText: no
-  type: 0
+  type: 3
   aPoints: 0
-  bPoints: 2
+  bPoints: 1
   cPoints: 0
   buttonType: 0

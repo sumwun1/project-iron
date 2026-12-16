@@ -114,32 +114,38 @@ public class Manager : MonoBehaviour
 		{
 			return;
 		}
-		/*for(int a = 0; layers.Length > a; a++)
+        /*for(int a = 0; layers.Length > a; a++)
 		{
 			layers[a].sprite = null;
 		}*/
-        if (branch.GetLength() <= pageNumber + 1)
+        //pageNumber++;
+
+        while (branch.GetLength() <= pageNumber + 1)
         {
 			//Debug.Log("not instantiating buttons");
 			if(0 == branch.type)
 			{
 				ChooseBranch(branch.GetBranch(0));
 			}
-			else if(2 == branch.type)
-			{
-				int index = 0;
+            else if(1 == branch.type)
+            {
+                return;
+            }
+            else if (2 == branch.type)
+            {
+                int index = 0;
 
-				for(int a = 1; a < 3; a++)
-				{
-					if (points[a] < points[index])
-					{
-						index = a;
-					}
-				}
+                for (int a = 1; a < 3; a++)
+                {
+                    if (points[a] < points[index])
+                    {
+                        index = a;
+                    }
+                }
 
-				ChooseBranch(branch.GetBranch(index));
-			}
-            else if(3 == branch.type)
+                ChooseBranch(branch.GetBranch(index));
+            }
+            else if (3 == branch.type)
             {
                 int index = 0;
 
@@ -153,8 +159,11 @@ public class Manager : MonoBehaviour
 
                 ChooseBranch(branch.GetBranch(index));
             }
-
+            else
+            {
+                Debug.Log(branch.type + " wasn't a valid branch type.");
                 return;
+            }
         }
 
         pageNumber++;
