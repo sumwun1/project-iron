@@ -119,10 +119,12 @@ public class Manager : MonoBehaviour
 			layers[a].sprite = null;
 		}*/
         //pageNumber++;
+        bool nextPage = true;
 
         while (branch.GetLength() <= pageNumber + 1)
         {
-			//Debug.Log("not instantiating buttons");
+            nextPage = false;
+            //Debug.Log("not instantiating buttons");
 			if(0 == branch.type)
 			{
 				ChooseBranch(branch.GetBranch(0));
@@ -166,8 +168,11 @@ public class Manager : MonoBehaviour
             }
         }
 
-        pageNumber++;
-        DisplayPage();
+        if (nextPage)
+        {
+            pageNumber++;
+            DisplayPage();
+        }
     }
 
     public void ChooseBranch(BranchSO nextBranch)
@@ -184,10 +189,14 @@ public class Manager : MonoBehaviour
 
         branch = nextBranch;
         pageNumber = 0;
-        DisplayPage();
 		points[0] += branch.aPoints;
 		points[1] += branch.bPoints;
 		points[2] += branch.cPoints;
+
+        if(0 < branch.GetLength())
+        {
+            DisplayPage();
+        }
     }
 
     public void Back()
