@@ -54,7 +54,7 @@ public class Manager : MonoBehaviour
 	{
 		titleScreen.SetActive(false);
         bottomButtons.SetActive(true);
-		ChooseBranch(startBranch);
+		SetBranch(startBranch);
     }
 
 	public void DisplayPage()
@@ -106,6 +106,75 @@ public class Manager : MonoBehaviour
         }
     }
 
+    public void SetBranch(BranchSO nextBranch)
+    {
+        for (int a = 0; buttons.Length > a; a++)
+        {
+            Destroy(buttons[a]);
+        }
+
+        if (null != branch)
+        {
+            history.Push(branch);
+        }
+
+        branch = nextBranch;
+        pageNumber = 0;
+        points[0] += branch.aPoints;
+        points[1] += branch.bPoints;
+        points[2] += branch.cPoints;
+
+        if (0 < branch.GetLength())
+        {
+            DisplayPage();
+        }
+    }
+
+    public void ChooseBranch()
+    {
+        if (0 == branch.type)
+        {
+            SetBranch(branch.GetBranch(0));
+        }
+        else if (1 == branch.type)
+        {
+            return;
+        }
+        else if (2 == branch.type)
+        {
+            int index = 0;
+
+            for (int a = 1; a < 3; a++)
+            {
+                if (points[a] < points[index])
+                {
+                    index = a;
+                }
+            }
+
+            SetBranch(branch.GetBranch(index));
+        }
+        else if (3 == branch.type)
+        {
+            int index = 0;
+
+            for (int a = 1; a < 3; a++)
+            {
+                if (points[a] > points[index])
+                {
+                    index = a;
+                }
+            }
+
+            SetBranch(branch.GetBranch(index));
+        }
+        else
+        {
+            Debug.Log(branch.type + " wasn't a valid branch type.");
+            return;
+        }
+    }
+
     public void NextPage()
 	{
 		//Debug.Log("calling NextPage");
@@ -119,84 +188,24 @@ public class Manager : MonoBehaviour
 			layers[a].sprite = null;
 		}*/
         //pageNumber++;
-        bool nextPage = true;
+        //bool nextPage = true;
 
-        while (branch.GetLength() <= pageNumber + 1)
+        if (branch.GetLength() <= pageNumber + 1)
         {
-            nextPage = false;
+            //nextPage = false;
             //Debug.Log("not instantiating buttons");
-			if(0 == branch.type)
-			{
-				ChooseBranch(branch.GetBranch(0));
-			}
-            else if(1 == branch.type)
-            {
-                return;
-            }
-            else if (2 == branch.type)
-            {
-                int index = 0;
+            ChooseBranch();
 
-                for (int a = 1; a < 3; a++)
-                {
-                    if (points[a] < points[index])
-                    {
-                        index = a;
-                    }
-                }
-
-                ChooseBranch(branch.GetBranch(index));
-            }
-            else if (3 == branch.type)
+            while(0 >= branch.GetLength())
             {
-                int index = 0;
-
-                for (int a = 1; a < 3; a++)
-                {
-                    if (points[a] > points[index])
-                    {
-                        index = a;
-                    }
-                }
-
-                ChooseBranch(branch.GetBranch(index));
+                ChooseBranch();
             }
-            else
-            {
-                Debug.Log(branch.type + " wasn't a valid branch type.");
-                return;
-            }
+
+            return;
         }
 
-        if (nextPage)
-        {
-            pageNumber++;
-            DisplayPage();
-        }
-    }
-
-    public void ChooseBranch(BranchSO nextBranch)
-	{
-		for(int a = 0; buttons.Length > a; a++)
-		{
-			Destroy(buttons[a]);
-		}
-
-        if(null != branch)
-        {
-            history.Push(branch);
-        }
-
-        branch = nextBranch;
-        pageNumber = 0;
-		points[0] += branch.aPoints;
-		points[1] += branch.bPoints;
-		points[2] += branch.cPoints;
-
-        if(0 < branch.GetLength())
-        {
-            DisplayPage();
-        }
+        pageNumber++;
+        DisplayPage();
     }
 
     public void Back()
@@ -215,6 +224,15 @@ public class Manager : MonoBehaviour
                 points[2] -= branch.cPoints;
                 branch = history.Pop();
                 pageNumber = branch.GetLength() - 1;
+
+                while(0 > pageNumber)
+                {
+                    points[0] -= branch.aPoints;
+                    points[1] -= branch.bPoints;
+                    points[2] -= branch.cPoints;
+                    branch = history.Pop();
+                    pageNumber = branch.GetLength() - 1;
+                }
             }
         }
         else

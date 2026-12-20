@@ -25,6 +25,6 @@ public class BranchButton : MonoBehaviour
 
     public void OnClick()
     {
-        manager.ChooseBranch(branch);
+        manager.SetBranch(branch);
     }
 }
