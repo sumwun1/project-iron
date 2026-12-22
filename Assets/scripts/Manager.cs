@@ -90,8 +90,8 @@ public class Manager : MonoBehaviour
 
                 if (1 == branch.buttonType)
                 {
-                    buttonRect.anchorMin = new Vector2(2f / 3f, (a + 1f) / (branch.GetBranchCount() * 2f + 2f));
-                    buttonRect.anchorMax = new Vector2(2f / 3f, (a + 1f) / (branch.GetBranchCount() * 2f + 2f));
+                    buttonRect.anchorMin = new Vector2(2f / 3f, 0.5f - (a + 1f) / (branch.GetBranchCount() * 2f + 2f));
+                    buttonRect.anchorMax = new Vector2(2f / 3f, 0.5f - (a + 1f) / (branch.GetBranchCount() * 2f + 2f));
                 }
                 else
                 {
@@ -118,6 +118,7 @@ public class Manager : MonoBehaviour
             history.Push(branch);
         }
 
+        //Debug.Log("number of branches: " + history.Count);
         branch = nextBranch;
         pageNumber = 0;
         points[0] += branch.aPoints;
@@ -127,6 +128,11 @@ public class Manager : MonoBehaviour
         if (0 < branch.GetLength())
         {
             DisplayPage();
+            //Debug.Log("SetBranch successful");
+        }
+        else
+        {
+            ChooseBranch();
         }
     }
 
@@ -193,14 +199,16 @@ public class Manager : MonoBehaviour
         if (branch.GetLength() <= pageNumber + 1)
         {
             //nextPage = false;
-            //Debug.Log("not instantiating buttons");
+            //Debug.Log("reached end of branch and choosing next branch");
             ChooseBranch();
 
             while(0 >= branch.GetLength())
             {
+                //Debug.Log("choosing branch again");
                 ChooseBranch();
             }
 
+            //Debug.Log("current branch length: " + branch.GetLength());
             return;
         }
 

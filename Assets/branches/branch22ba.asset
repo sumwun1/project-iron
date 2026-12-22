@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a91bdc73f3769843911174d66677929, type: 3}
+  m_Name: branch22ba
+  m_EditorClassIdentifier: Assembly-CSharp::BranchSO
+  pages:
+  - {fileID: -5767223030666606678, guid: 2273d5d56a1c39345a8282a24603069e, type: 3}
+  - {fileID: -6835787588711211424, guid: 4ca23be6bf5b2944697f04497b4d9bf0, type: 3}
+  branches:
+  - {fileID: 11400000, guid: bd9c80669555be8458727ca1a78c78f6, type: 2}
+  buttonSprite: {fileID: 6815783337806071385, guid: 37394858247eea44d96891e670b341fe, type: 3}
+  buttonText: 
+  type: 0
+  aPoints: 0
+  bPoints: 1
+  cPoints: 0
+  buttonType: 0

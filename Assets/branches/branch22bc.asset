@@ -10,19 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3a91bdc73f3769843911174d66677929, type: 3}
-  m_Name: branch22b
+  m_Name: branch22bc
   m_EditorClassIdentifier: Assembly-CSharp::BranchSO
   pages:
-  - {fileID: 6116381099332544309, guid: 9888f9566a3f83f4caf275256db64f9d, type: 3}
-  - {fileID: 4488038999141250414, guid: 9871623987b4b4148bd42b6de3442bac, type: 3}
+  - {fileID: -7842903049704453553, guid: bb22589dac59119428ffc7ca99fc65ee, type: 3}
+  - {fileID: 5861985658808728347, guid: bdfcac65d1be3a84cbbbe7512102795b, type: 3}
+  - {fileID: 3858231597647771638, guid: d5c24c163741b0441925f74a8d606233, type: 3}
   branches:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  buttonSprite: {fileID: 0}
+  - {fileID: 11400000, guid: bd9c80669555be8458727ca1a78c78f6, type: 2}
+  buttonSprite: {fileID: -1207114048699337522, guid: c6436e7da1760234dadd83180af5eecf, type: 3}
   buttonText: 
-  type: 1
+  type: 0
   aPoints: 0
   bPoints: 0
-  cPoints: 0
+  cPoints: 1
   buttonType: 0

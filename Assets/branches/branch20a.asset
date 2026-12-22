@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: branch20a
   m_EditorClassIdentifier: Assembly-CSharp::BranchSO
   pages:
+  - {fileID: 6868302544008473014, guid: e278d364afd1a6641a0383e8aa07bde3, type: 3}
   - {fileID: -4895200176989162527, guid: 39c36f2d1d9f1874dacfd8e832517132, type: 3}
   branches:
-  - {fileID: 11400000, guid: 6fd4daa20f8f20c48a0e31ea68e25cd7, type: 2}
+  - {fileID: 11400000, guid: 5aab548833ec3ae498d1a2c8db28e587, type: 2}
+  - {fileID: 11400000, guid: c7cfec884fc30d94f8c7a49c32ed3848, type: 2}
+  - {fileID: 11400000, guid: c7cfec884fc30d94f8c7a49c32ed3848, type: 2}
   buttonSprite: {fileID: 0}
   buttonText: no
   type: 3
   aPoints: 0
-  bPoints: 1
+  bPoints: 2
   cPoints: 0
   buttonType: 0

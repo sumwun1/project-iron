@@ -22,7 +22,7 @@ MonoBehaviour:
   - {fileID: -2331491436120574547, guid: 5c192e846b2d3d5419aab3d3e0a33d59, type: 3}
   branches:
   - {fileID: 11400000, guid: 5f3d78911f660fe4fa03c46f2cb294ad, type: 2}
-  - {fileID: 11400000, guid: 6fd4daa20f8f20c48a0e31ea68e25cd7, type: 2}
+  - {fileID: 11400000, guid: e14f2c1178f7e7e4ca2acbf3729cc6c8, type: 2}
   buttonSprite: {fileID: 0}
   buttonText: 
   type: 1
