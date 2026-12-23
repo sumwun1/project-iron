@@ -10,6 +10,8 @@ public class Manager : MonoBehaviour
 	public GameObject imageButtonPrefab;
 	public GameObject titleScreen;
     public GameObject bottomButtons;
+    //public GameObject questionParent;
+    public GameObject questionManager;
 	public Transform canvas;
 	public BranchSO startBranch;
 	//public Image[] layers;
@@ -150,7 +152,7 @@ public class Manager : MonoBehaviour
         {
             int index = 0;
 
-            for (int a = 1; a < 3; a++)
+            for (int a = 1; 3 > a; a++)
             {
                 if (points[a] < points[index])
                 {
@@ -164,7 +166,7 @@ public class Manager : MonoBehaviour
         {
             int index = 0;
 
-            for (int a = 1; a < 3; a++)
+            for (int a = 1; 3 > a; a++)
             {
                 if (points[a] > points[index])
                 {
