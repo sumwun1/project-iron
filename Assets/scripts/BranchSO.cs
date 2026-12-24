@@ -19,6 +19,10 @@ public class BranchSO : ScriptableObject
     //0: row on bottom
     //1: column on bottom right
     //2: sprites
+    public bool isQuestionRoot;
+    public bool isQuestionBranch;
+    public int[] unlockQuestions;
+    public int lockQuestion;
 
     public int GetLength()
     {

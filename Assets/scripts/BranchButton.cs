@@ -3,7 +3,7 @@ using UnityEngine;
 public class BranchButton : MonoBehaviour
 {
     BranchSO branch;
-    Manager manager;
+    //Manager manager;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -20,11 +20,11 @@ public class BranchButton : MonoBehaviour
     public void SetBranch(BranchSO inBranch)
     {
         branch = inBranch;
-        manager = Manager.instance;
+        //manager = Manager.instance;
     }
 
     public void OnClick()
     {
-        manager.SetBranch(branch);
+        Manager.instance.SetBranch(branch);
     }
 }

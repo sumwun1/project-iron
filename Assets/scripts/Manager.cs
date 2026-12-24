@@ -11,8 +11,8 @@ public class Manager : MonoBehaviour
 	public GameObject titleScreen;
     public GameObject bottomButtons;
     //public GameObject questionParent;
-    public GameObject questionManager;
 	public Transform canvas;
+    public QuestionManager questionManager;
 	public BranchSO startBranch;
 	//public Image[] layers;
 	public Image firstPanel;
@@ -106,6 +106,15 @@ public class Manager : MonoBehaviour
                 buttons[a] = button.gameObject;
             }
         }
+
+        if (branch.isQuestionRoot)
+        {
+            questionManager.SetUpQuestionParent();
+        }
+        else
+        {
+            questionManager.questionParent.SetActive(false);
+        }
     }
 
     public void SetBranch(BranchSO nextBranch)
@@ -126,6 +135,11 @@ public class Manager : MonoBehaviour
         points[0] += branch.aPoints;
         points[1] += branch.bPoints;
         points[2] += branch.cPoints;
+
+        if (branch.isQuestionBranch)
+        {
+            questionManager.SetQuestion(branch);
+        }
 
         if (0 < branch.GetLength())
         {
@@ -227,7 +241,12 @@ public class Manager : MonoBehaviour
 
         if (0 == pageNumber)
         {
-            if(0 < history.Count)
+            if (branch.isQuestionBranch)
+            {
+                questionManager.UndoQuestion(branch);
+            }
+
+            if (0 < history.Count)
             {
                 points[0] -= branch.aPoints;
                 points[1] -= branch.bPoints;

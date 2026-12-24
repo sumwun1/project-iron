@@ -70,4 +70,26 @@ public class QuestionManager : MonoBehaviour
         SetButtons(6, 12, 2f / 3f);
         questionParent.SetActive(true);
     }
+
+    public void SetQuestion(BranchSO question)
+    {
+        askableQuestions[question.lockQuestion] = false;
+        timeLeft--;
+
+        for(int a = 0; question.unlockQuestions.Length > a; a++)
+        {
+            askableQuestions[question.unlockQuestions[a]] = true;
+        }
+    }
+
+    public void UndoQuestion(BranchSO question)
+    {
+        askableQuestions[question.lockQuestion] = true;
+        timeLeft++;
+
+        for (int a = 0; question.unlockQuestions.Length > a; a++)
+        {
+            askableQuestions[question.unlockQuestions[a]] = false;
+        }
+    }
 }
