@@ -13,14 +13,15 @@ MonoBehaviour:
   m_Name: branch23
   m_EditorClassIdentifier: Assembly-CSharp::BranchSO
   pages:
-  - {fileID: 0}
-  - {fileID: 0}
-  branches:
-  - {fileID: 0}
+  - {fileID: -2720922381176439266, guid: 17ca02e85d7ea314ca29c1c404f886b0, type: 3}
+  branches: []
   buttonSprite: {fileID: 0}
   buttonText: 
-  type: 0
+  type: 4
   aPoints: 0
   bPoints: 0
   cPoints: 0
   buttonType: 0
+  isQuestionBranch: 0
+  unlockQuestions: 
+  lockQuestion: 0

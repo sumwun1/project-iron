@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a91bdc73f3769843911174d66677929, type: 3}
+  m_Name: branch24potholder
+  m_EditorClassIdentifier: Assembly-CSharp::BranchSO
+  pages:
+  - {fileID: -4155486937972222407, guid: 0fc647cf786f9f940ad0a8d12c799ede, type: 3}
+  branches:
+  - {fileID: 11400000, guid: bd9c80669555be8458727ca1a78c78f6, type: 2}
+  buttonSprite: {fileID: 0}
+  buttonText: Have you made anything on it yet?
+  type: 0
+  aPoints: 0
+  bPoints: 0
+  cPoints: 2
+  buttonType: 0
+  isQuestionBranch: 1
+  unlockQuestions: 0400000005000000
+  lockQuestion: 3

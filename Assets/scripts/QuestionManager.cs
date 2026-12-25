@@ -9,7 +9,7 @@ public class QuestionManager : MonoBehaviour
     public GameObject leaveButton;
     public GameObject buttonPrefab;
     public Transform canvas;
-    public Text topText;
+    public TMP_Text topText;
     public BranchSO onTimeBranch;
     public BranchSO lateBranch;
     public bool[] askableQuestions;
@@ -21,6 +21,11 @@ public class QuestionManager : MonoBehaviour
     {
         questionButtons = new GameObject[8];
         timeLeft = 8;
+
+        for(int a = 0; 12 > a; a++)
+        {
+            questionBranches[a].SetLock(a);
+        }
     }
 
     // Update is called once per frame
@@ -56,24 +61,28 @@ public class QuestionManager : MonoBehaviour
         {
             topText.text = "If you leave now, you still might be able to catch the ferry. (you probably won't)";
         }
-        else if(0 == timeLeft)
-        {
-            topText.text = "If you ask one more question, you will miss the ferry.";
-        }
         else
         {
-            topText.text = "You have time for " + timeLeft + " more questions.";
+            if(0 == timeLeft)
+            {
+                topText.text = "If you ask one more question, you will miss the ferry.";
+            }
+            else
+            {
+                topText.text = "You have time for " + timeLeft + " more questions.";
+            }
+                
+            SetButtons(0, 6, 1f / 3f);
+            SetButtons(6, 12, 2f / 3f);
         }
 
         leaveButton.SetActive(0 <= timeLeft);
-        SetButtons(0, 6, 1f / 3f);
-        SetButtons(6, 12, 2f / 3f);
         questionParent.SetActive(true);
     }
 
     public void SetQuestion(BranchSO question)
     {
-        askableQuestions[question.lockQuestion] = false;
+        askableQuestions[question.GetLock()] = false;
         timeLeft--;
 
         for(int a = 0; question.unlockQuestions.Length > a; a++)
@@ -84,7 +93,7 @@ public class QuestionManager : MonoBehaviour
 
     public void UndoQuestion(BranchSO question)
     {
-        askableQuestions[question.lockQuestion] = true;
+        askableQuestions[question.GetLock()] = true;
         timeLeft++;
 
         for (int a = 0; question.unlockQuestions.Length > a; a++)

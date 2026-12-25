@@ -107,7 +107,7 @@ public class Manager : MonoBehaviour
             }
         }
 
-        if (branch.isQuestionRoot)
+        if (4 == branch.type)
         {
             questionManager.SetUpQuestionParent();
         }
@@ -158,7 +158,7 @@ public class Manager : MonoBehaviour
         {
             SetBranch(branch.GetBranch(0));
         }
-        else if (1 == branch.type)
+        else if (1 == branch.type || 4 == branch.type)
         {
             return;
         }
@@ -274,7 +274,7 @@ public class Manager : MonoBehaviour
 
     public void Skip()
     {
-        while((0 == buttons.Length) || (null == buttons[0]))
+        while(1 != branch.type && 4 != branch.type)
         {
             NextPage();
         }

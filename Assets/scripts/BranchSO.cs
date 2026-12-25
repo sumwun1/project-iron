@@ -12,6 +12,7 @@ public class BranchSO : ScriptableObject
     //1: buttons
     //2: least points
     //3: most points
+    //4: question root
     public int aPoints;
     public int bPoints;
     public int cPoints;
@@ -19,10 +20,14 @@ public class BranchSO : ScriptableObject
     //0: row on bottom
     //1: column on bottom right
     //2: sprites
-    public bool isQuestionRoot;
     public bool isQuestionBranch;
     public int[] unlockQuestions;
-    public int lockQuestion;
+    int lockQuestion;
+
+    public void SetLock(int index)
+    {
+        lockQuestion = index;
+    }
 
     public int GetLength()
     {
@@ -42,5 +47,10 @@ public class BranchSO : ScriptableObject
     public BranchSO GetBranch(int index)
     {
         return branches[index];
+    }
+
+    public int GetLock()
+    {
+        return lockQuestion;
     }
 }

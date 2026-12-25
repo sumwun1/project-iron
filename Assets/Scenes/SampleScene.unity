@@ -1103,22 +1103,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   questionBranches:
+  - {fileID: 11400000, guid: d39ad4d04eaa8c34d9a9a6f427c90bd8, type: 2}
+  - {fileID: 11400000, guid: c11f5deb2c81372479f363656f72760f, type: 2}
+  - {fileID: 11400000, guid: 5b1d746337597e74f88718e68c848c42, type: 2}
+  - {fileID: 11400000, guid: 6dec67783521892488af5873a5822fd8, type: 2}
+  - {fileID: 11400000, guid: 0205edfd667402b4685dc808d6631172, type: 2}
+  - {fileID: 11400000, guid: 97a62e5653885ad40a981bfe2927481c, type: 2}
+  - {fileID: 11400000, guid: 58bdb378d0841c1449f1388a8ab2007c, type: 2}
+  - {fileID: 11400000, guid: 1a70a86ffa8f24643a7cca38f0e8ad14, type: 2}
+  - {fileID: 11400000, guid: a1d585bf04d9b6243bc8dca808fe9ab1, type: 2}
+  - {fileID: 11400000, guid: 6a478e4fdf808634cb91f5c6e4106e06, type: 2}
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  questionParent: {fileID: 0}
-  leaveButton: {fileID: 0}
+  questionParent: {fileID: 1858644180}
+  leaveButton: {fileID: 1081042665}
   buttonPrefab: {fileID: 3742588859900087821, guid: dbeb8bff41a4ea04898728ebc50e38af, type: 3}
-  topText: {fileID: 0}
+  canvas: {fileID: 1258766072}
+  topText: {fileID: 1442292747}
+  onTimeBranch: {fileID: 0}
+  lateBranch: {fileID: 0}
   askableQuestions: 010000010000010000010000
 --- !u!1 &1081042665
 GameObject:
@@ -2495,9 +2498,8 @@ MonoBehaviour:
   imageButtonPrefab: {fileID: 3742588859900087821, guid: b5696a19fa06d16418a3f9bd808fb052, type: 3}
   titleScreen: {fileID: 1691005858}
   bottomButtons: {fileID: 691468137}
-  questionParent: {fileID: 1858644180}
-  questionManager: {fileID: 988861337}
   canvas: {fileID: 1258766072}
+  questionManager: {fileID: 988861339}
   startBranch: {fileID: 11400000, guid: 455fc522701f18a499f696489ac89673, type: 2}
   firstPanel: {fileID: 1694255943}
 --- !u!1660057539 &9223372036854775807
