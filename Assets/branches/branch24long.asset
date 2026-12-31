@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: branch24long
   m_EditorClassIdentifier: Assembly-CSharp::BranchSO
   pages:
-  - {fileID: 3486237616967642257, guid: 73e1977a91fd886488e0ae3e7dcf8bc9, type: 3}
+  - {fileID: -1696056845566574352, guid: 8de4536b32f43b949b4b795207d9cd5a, type: 3}
   branches:
   - {fileID: 11400000, guid: bd9c80669555be8458727ca1a78c78f6, type: 2}
   buttonSprite: {fileID: 0}
@@ -25,4 +25,3 @@ MonoBehaviour:
   buttonType: 0
   isQuestionBranch: 1
   unlockQuestions: 0a0000000b000000
-  lockQuestion: 9

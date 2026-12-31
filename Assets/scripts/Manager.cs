@@ -10,6 +10,7 @@ public class Manager : MonoBehaviour
 	public GameObject imageButtonPrefab;
 	public GameObject titleScreen;
     public GameObject bottomButtons;
+    public GameObject nicePanel;
     //public GameObject questionParent;
 	public Transform canvas;
     public QuestionManager questionManager;
@@ -113,7 +114,7 @@ public class Manager : MonoBehaviour
         }
         else
         {
-            questionManager.questionParent.SetActive(false);
+            questionManager.DisableQuestionParent();
         }
     }
 
@@ -139,6 +140,11 @@ public class Manager : MonoBehaviour
         if (branch.isQuestionBranch)
         {
             questionManager.SetQuestion(branch);
+        }
+
+        if(5 == branch.type)
+        {
+            questionManager.StartWaiting();
         }
 
         if (0 < branch.GetLength())
@@ -205,6 +211,15 @@ public class Manager : MonoBehaviour
 		{
 			return;
 		}
+
+        if (questionManager.IsWaiting())
+        {
+            return;
+        }
+        else
+        {
+            questionManager.lateText.gameObject.SetActive(false);
+        }
         /*for(int a = 0; layers.Length > a; a++)
 		{
 			layers[a].sprite = null;
@@ -218,7 +233,7 @@ public class Manager : MonoBehaviour
             //Debug.Log("reached end of branch and choosing next branch");
             ChooseBranch();
 
-            while(0 >= branch.GetLength())
+            while (0 >= branch.GetLength())
             {
                 //Debug.Log("choosing branch again");
                 ChooseBranch();
@@ -234,6 +249,12 @@ public class Manager : MonoBehaviour
 
     public void Back()
     {
+        if (questionManager.IsWaiting())
+        {
+            nicePanel.SetActive(true);
+            return;
+        }
+
         for (int a = 0; buttons.Length > a; a++)
         {
             Destroy(buttons[a]);
@@ -274,9 +295,20 @@ public class Manager : MonoBehaviour
 
     public void Skip()
     {
-        while(1 != branch.type && 4 != branch.type)
+        if (questionManager.IsWaiting())
+        {
+            nicePanel.SetActive(true);
+            return;
+        }
+        
+        while((1 != branch.type && 4 != branch.type && !questionManager.IsWaiting()) || branch.GetLength() > pageNumber + 1)
         {
             NextPage();
         }
+    }
+
+    public void CloseNicePanel()
+    {
+        nicePanel.SetActive(false);
     }
 }
