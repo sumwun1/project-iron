@@ -14,6 +14,7 @@ public class BranchSO : ScriptableObject
     //3: most points
     //4: question root
     //5: waiting for ferry
+    //6: chapter ending
     public int aPoints;
     public int bPoints;
     public int cPoints;

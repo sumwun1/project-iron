@@ -13,17 +13,17 @@ MonoBehaviour:
   m_Name: branch17c
   m_EditorClassIdentifier: Assembly-CSharp::BranchSO
   pages:
-  - {fileID: -535959683538269898, guid: 0be0e2d6bd747944ebe678deec5eef5e, type: 3}
-  - {fileID: -4035251695880591967, guid: 001aa96dc3edf0a41afc091f6fbe3509, type: 3}
-  - {fileID: -1457633375612627990, guid: b4b1729e277fc3b499a6d569e53861cb, type: 3}
+  - {fileID: 6986272094476423897, guid: 6f5ce60e4d7627d4495b3a0cf4a813c3, type: 3}
   branches:
-  - {fileID: 11400000, guid: ddd1ec4e79ecc9a45a08d06a40473bb2, type: 2}
-  - {fileID: 11400000, guid: 8b703f8191186a144be3df5a27159379, type: 2}
-  - {fileID: 11400000, guid: f94c500265980374ba736e4864cc934d, type: 2}
-  buttonSprite: {fileID: -8117919920640309784, guid: b2fefd6e3b03a8142a4bedb9a23a47ef, type: 3}
-  buttonText: 
+  - {fileID: 11400000, guid: 3f3052783b8e7ab4582bf1e59b34c7ea, type: 2}
+  - {fileID: 11400000, guid: d98136d3bde06b34480a6dbe66db1d81, type: 2}
+  - {fileID: 11400000, guid: 5955b87ece304bf44b381f961a26d2c1, type: 2}
+  buttonSprite: {fileID: -8117919920640309784, guid: da5a422dafa70904895c73e3947f58bb, type: 3}
+  buttonText: Sunset Coachman
   type: 3
-  aPoints: 1
-  bPoints: 0
+  aPoints: 0
+  bPoints: 1
   cPoints: 0
   buttonType: 0
+  isQuestionBranch: 0
+  unlockQuestions: 

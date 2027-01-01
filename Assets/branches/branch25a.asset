@@ -18,9 +18,9 @@ MonoBehaviour:
   - {fileID: -3830164677154320524, guid: 8efe1e676809f3d49ba5847f23835d95, type: 3}
   - {fileID: -4499216956705813780, guid: 57fbbb596e983da44a56014e4fe24681, type: 3}
   branches:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 4ef9a5388f9eed147b145ca060ce7a26, type: 2}
   buttonSprite: {fileID: 0}
-  buttonText: 
+  buttonText: left on time
   type: 0
   aPoints: 0
   bPoints: 0

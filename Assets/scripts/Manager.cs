@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
+using Unity.Multiplayer.Center.Common;
 
 public class Manager : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class Manager : MonoBehaviour
 	public GameObject titleScreen;
     public GameObject bottomButtons;
     public GameObject nicePanel;
+    public GameObject resultScreen;
     //public GameObject questionParent;
 	public Transform canvas;
     public QuestionManager questionManager;
@@ -116,6 +118,57 @@ public class Manager : MonoBehaviour
         {
             questionManager.DisableQuestionParent();
         }
+
+        if(6 == branch.type)
+        {
+            int choiceCount = 0;
+
+            foreach(BranchSO pastBranch in history)
+            {
+                if(0 < pastBranch.buttonText.Length)
+                {
+                    choiceCount++;
+                }
+            }
+
+            string[] choices = new string[choiceCount];
+            string choicesA = "";
+            string choicesB = "";
+
+            foreach (BranchSO pastBranch in history)
+            {
+                if (0 < pastBranch.buttonText.Length)
+                {
+                    choiceCount--;
+                    choices[choiceCount] = pastBranch.buttonText;
+                }
+            }
+
+            for(int a = 0; (int)Mathf.Ceil(choices.Length / 2f) > a; a++)
+            {
+                if(0 < a)
+                {
+                    choicesA = choicesA + '\n';
+                }
+
+                choicesA = choicesA + choices[a];
+            }
+
+            for (int a = (int)Mathf.Ceil(choices.Length / 2f); choices.Length > a; a++)
+            {
+                if ((int)Mathf.Ceil(choices.Length / 2f) < a)
+                {
+                    choicesB = choicesB + '\n';
+                }
+
+                choicesB = choicesB + choices[a];
+            }
+
+            resultScreen.transform.GetChild(2).GetComponent<TMP_Text>().text = "A: " + points[0] + " B: " + points[1] + " C: " + points[2];
+            resultScreen.transform.GetChild(3).GetComponent<TMP_Text>().text = choicesA;
+            resultScreen.transform.GetChild(4).GetComponent<TMP_Text>().text = choicesB;
+            resultScreen.SetActive(true);
+        }
     }
 
     public void SetBranch(BranchSO nextBranch)
@@ -164,7 +217,7 @@ public class Manager : MonoBehaviour
         {
             SetBranch(branch.GetBranch(0));
         }
-        else if (1 == branch.type || 4 == branch.type)
+        else if (1 == branch.type || 4 == branch.type || 6 == branch.type)
         {
             return;
         }
@@ -290,6 +343,7 @@ public class Manager : MonoBehaviour
             pageNumber--;
         }
 
+        resultScreen.SetActive(false);
         DisplayPage();
     }
 
@@ -301,7 +355,7 @@ public class Manager : MonoBehaviour
             return;
         }
         
-        while((1 != branch.type && 4 != branch.type && !questionManager.IsWaiting()) || branch.GetLength() > pageNumber + 1)
+        while((1 != branch.type && 4 != branch.type && 6 != branch.type && !questionManager.IsWaiting()) || branch.GetLength() > pageNumber + 1)
         {
             NextPage();
         }

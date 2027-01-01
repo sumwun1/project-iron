@@ -18,9 +18,11 @@ MonoBehaviour:
   branches:
   - {fileID: 11400000, guid: bd9c80669555be8458727ca1a78c78f6, type: 2}
   buttonSprite: {fileID: 6815783337806071385, guid: 37394858247eea44d96891e670b341fe, type: 3}
-  buttonText: 
+  buttonText: fork
   type: 0
   aPoints: 0
   bPoints: 1
   cPoints: 0
   buttonType: 0
+  isQuestionBranch: 0
+  unlockQuestions: 

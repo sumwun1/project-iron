@@ -15,7 +15,7 @@ MonoBehaviour:
   pages:
   - {fileID: 2676398681389668823, guid: 35cbe8054a2ad1042a760bc5903fd7bb, type: 3}
   branches:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: b14a3374e2871c64db4241bc9799ea80, type: 2}
   buttonSprite: {fileID: 0}
   buttonText: 
   type: 5

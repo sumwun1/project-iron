@@ -20,9 +20,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c7cfec884fc30d94f8c7a49c32ed3848, type: 2}
   - {fileID: 11400000, guid: c7cfec884fc30d94f8c7a49c32ed3848, type: 2}
   buttonSprite: {fileID: 0}
-  buttonText: no
+  buttonText: No
   type: 3
   aPoints: 0
   bPoints: 2
   cPoints: 0
   buttonType: 0
+  isQuestionBranch: 0
+  unlockQuestions: 

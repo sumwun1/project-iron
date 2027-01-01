@@ -18,7 +18,7 @@ MonoBehaviour:
   branches:
   - {fileID: 11400000, guid: b4a41ba3a60bc854bbe046c9fd00bf99, type: 2}
   buttonSprite: {fileID: 0}
-  buttonText: 
+  buttonText: left late
   type: 0
   aPoints: 0
   bPoints: 0
